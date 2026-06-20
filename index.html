@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Kashish | Birthday Surprise</title>
+  <meta name="description" content="A sunflower and panda themed birthday surprise for Kashish.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="floating-decor decor-one" aria-hidden="true">🌻</div>
+      <div class="floating-decor decor-two" aria-hidden="true">🐼</div>
+      <div class="floating-decor decor-three" aria-hidden="true">💛</div>
+
+      <div class="hero-card">
+        <p class="eyebrow">For my sunshine</p>
+        <h1 id="heroTitle">Happy Birthday in advance, Kashish!</h1>
+        <p class="hero-copy">
+          A tiny panda-coded surprise, wrapped in sunflowers, soft green wishes, and all my love.
+        </p>
+
+        <div class="countdown" aria-label="Countdown to August 6">
+          <div class="countdown-item">
+            <span id="days">00</span>
+            <small>Days</small>
+          </div>
+          <div class="countdown-item">
+            <span id="hours">00</span>
+            <small>Hours</small>
+          </div>
+          <div class="countdown-item">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+          </div>
+          <div class="countdown-item">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#quizSection" aria-label="Scroll down for a surprise">
+        <span>Scroll down for a surprise</span>
+        <strong>↓</strong>
+      </a>
+    </section>
+
+    <section class="quiz-section" id="quizSection" aria-labelledby="quizTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Little love quiz</p>
+        <h2 id="quizTitle">Answer this, Kashish 🌻</h2>
+      </div>
+
+      <div class="quiz-card" aria-live="polite">
+        <div class="quiz-progress">
+          <span id="questionCount">Question 1 of 5</span>
+          <span class="panda-chip">🐼 + 🌻</span>
+        </div>
+        <h3 id="questionText">Loading question...</h3>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="photo-reveal" id="photoReveal" aria-live="polite">
+        <p class="photo-label">Unlocked memories</p>
+        <div class="polaroid-track" id="polaroidTrack"></div>
+      </div>
+    </section>
+
+    <section class="finale" id="finale" aria-labelledby="finaleTitle" hidden>
+      <div class="finale-card">
+        <p class="eyebrow">One more surprise</p>
+        <h2 id="finaleTitle">Happy Birthday in advance, Kashish!</h2>
+        <p>
+          Every answer, every memory, and every next date belongs to us. You are my favorite reason to smile.
+        </p>
+        <div class="slideshow" id="slideshow" aria-label="Birthday memory slideshow"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
