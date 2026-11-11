@@ -2,86 +2,194 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For Kashish | Birthday Surprise</title>
-  <meta name="description" content="A sunflower and panda themed birthday surprise for Kashish.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>For Kashish | Letter</title>
+  <meta name="description" content="A mobile love letter for Kashish.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="desktop-gate" id="desktopGate">
+    <div class="desktop-gate-card">
+      <span class="material-symbols-outlined gate-icon">smartphone</span>
+      <h1>Open on your phone</h1>
+      <p>This surprise is designed for mobile view only.</p>
+    </div>
+  </div>
 
-  <main class="app-shell">
-    <section class="hero" id="hero" aria-labelledby="heroTitle">
-      <div class="floating-decor decor-one" aria-hidden="true">🌻</div>
-      <div class="floating-decor decor-two" aria-hidden="true">🐼</div>
-      <div class="floating-decor decor-three" aria-hidden="true">💛</div>
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon">
+        <span class="material-symbols-outlined filled">lock</span>
+      </div>
+      <h1>For Kashish</h1>
+      <p class="lock-copy">Enter the password to open our little forever.</p>
+      <form id="lockForm" class="lock-form" autocomplete="off">
+        <label class="sr-only" for="passwordInput">Password</label>
+        <input
+          id="passwordInput"
+          type="password"
+          name="password"
+          inputmode="numeric"
+          placeholder="Enter password"
+          required
+        >
+        <button type="submit" class="btn-primary lock-submit">Unlock</button>
+      </form>
+      <p class="lock-hint" id="lockHint" hidden>Hint: the day it all started</p>
+    </div>
+  </div>
 
-      <div class="hero-card">
-        <p class="eyebrow">For my sunshine</p>
-        <h1 id="heroTitle">Happy Birthday in advance, Kashish!</h1>
-        <p class="hero-copy">
-          A tiny panda-coded surprise, wrapped in sunflowers, soft green wishes, and all my love.
-        </p>
+  <div class="phone-shell" id="app" hidden>
+    <div class="particle-layer" id="particleCanvas" aria-hidden="true"></div>
 
-        <div class="countdown" aria-label="Countdown to August 6">
-          <div class="countdown-item">
-            <span id="days">00</span>
-            <small>Days</small>
-          </div>
-          <div class="countdown-item">
-            <span id="hours">00</span>
-            <small>Hours</small>
-          </div>
-          <div class="countdown-item">
-            <span id="minutes">00</span>
-            <small>Minutes</small>
-          </div>
-          <div class="countdown-item">
-            <span id="seconds">00</span>
-            <small>Seconds</small>
-          </div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <span class="material-symbols-outlined">local_florist</span>
+        </div>
+        <div>
+          <p class="brand-title" id="brandTitle">Letter</p>
+          <p class="brand-sub">Our Little Forever</p>
         </div>
       </div>
-
-      <a class="scroll-cue" href="#quizSection" aria-label="Scroll down for a surprise">
-        <span>Scroll down for a surprise</span>
-        <strong>↓</strong>
-      </a>
-    </section>
-
-    <section class="quiz-section" id="quizSection" aria-labelledby="quizTitle">
-      <div class="section-heading">
-        <p class="eyebrow">Little love quiz</p>
-        <h2 id="quizTitle">Answer this, Kashish 🌻</h2>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" aria-label="Music">
+          <span class="material-symbols-outlined">music_note</span>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Hearts">
+          <span class="material-symbols-outlined filled">favorite</span>
+        </button>
       </div>
+    </header>
 
-      <div class="quiz-card" aria-live="polite">
-        <div class="quiz-progress">
-          <span id="questionCount">Question 1 of 5</span>
-          <span class="panda-chip">🐼 + 🌻</span>
+    <main class="main-scroll">
+      <section class="tab-panel active" id="panel-letter" data-panel="letter">
+        <div class="chip-row">
+          <div class="soft-chip">
+            <span class="material-symbols-outlined filled">favorite</span>
+            <span>A Special Note Just For You</span>
+            <span class="material-symbols-outlined">celebration</span>
+          </div>
         </div>
-        <h3 id="questionText">Loading question...</h3>
-        <div class="options" id="options"></div>
-        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
-      </div>
 
-      <div class="photo-reveal" id="photoReveal" aria-live="polite">
-        <p class="photo-label">Unlocked memories</p>
-        <div class="polaroid-track" id="polaroidTrack"></div>
-      </div>
-    </section>
+        <div class="letter-wrap">
+          <div class="washi left"></div>
+          <div class="washi right"></div>
 
-    <section class="finale" id="finale" aria-labelledby="finaleTitle" hidden>
-      <div class="finale-card">
-        <p class="eyebrow">One more surprise</p>
-        <h2 id="finaleTitle">Happy Birthday in advance, Kashish!</h2>
-        <p>
-          Every answer, every memory, and every next date belongs to us. You are my favorite reason to smile.
-        </p>
-        <div class="slideshow" id="slideshow" aria-label="Birthday memory slideshow"></div>
-      </div>
-    </section>
-  </main>
+          <div class="letter-card">
+            <div class="letter-ribbon"></div>
+
+            <div id="envelopeCover" class="envelope-cover">
+              <div class="seal-icon">
+                <span class="material-symbols-outlined">mark_email_unread</span>
+              </div>
+              <h3>Strictly Confidential &amp; Hand-Stamped</h3>
+              <p>Written late under warm amber light, meant only for Kashish's radiant smile.</p>
+              <button type="button" id="waxSealBtn" class="wax-seal">
+                <div class="wax-seal-circle">
+                  <span class="material-symbols-outlined filled">favorite</span>
+                  <small>K ♥ Forever</small>
+                </div>
+                <span class="wax-seal-label">Tap seal to break &amp; open</span>
+              </button>
+            </div>
+
+            <div id="letterContent" class="letter-content hidden">
+              <figure class="polaroid polaroid-top">
+                <div class="polaroid-frame">
+                  <img src="images/2.jpeg" alt="A keepsake memory for Kashish">
+                  <span>Holding on forever</span>
+                </div>
+                <figcaption>“You are my favorite place to be.”</figcaption>
+              </figure>
+
+              <div class="letter-head">
+                <div>
+                  <h3 id="letterGreeting">Loading...</h3>
+                  <p>A note just for you</p>
+                </div>
+                <span class="material-symbols-outlined">local_florist</span>
+              </div>
+
+              <div class="letter-body" id="letterBody"></div>
+
+              <div class="signature">
+                <p>Forever &amp; Always Yours,</p>
+                <div>
+                  <span class="material-symbols-outlined filled">favorite</span>
+                  <strong>Dugguieee</strong>
+                </div>
+                <small>Written with unconditional love</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="sendHugBtn" class="btn-primary">
+            <span class="material-symbols-outlined filled">volunteer_activism</span>
+            Send a Hug
+          </button>
+          <button type="button" id="leaveKissBtn" class="btn-secondary">
+            <span class="material-symbols-outlined filled">favorite</span>
+            Leave a Kiss
+          </button>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-moments" data-panel="moments" hidden>
+        <div class="coming-soon-card">
+          <span class="material-symbols-outlined">auto_stories</span>
+          <h2>Moments</h2>
+          <p>will develop once NSI and BCI will give me time</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-reasons" data-panel="reasons" hidden>
+        <div class="coming-soon-card">
+          <span class="material-symbols-outlined filled">favorite</span>
+          <h2>Reasons</h2>
+          <p>will develop once NSI and BCI will give me time</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-vault" data-panel="vault" hidden>
+        <div class="coming-soon-card">
+          <span class="material-symbols-outlined">photo_album</span>
+          <h2>Vault</h2>
+          <p>will develop once NSI and BCI will give me time</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toastPill">
+      <span class="material-symbols-outlined filled">favorite</span>
+      <span id="toastText">Hug delivered straight to Kashish’s heart!</span>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <button type="button" class="nav-item" data-tab="moments">
+        <span class="material-symbols-outlined">auto_stories</span>
+        <small>Moments</small>
+      </button>
+      <button type="button" class="nav-item" data-tab="reasons">
+        <span class="material-symbols-outlined">favorite</span>
+        <small>Reasons</small>
+      </button>
+      <button type="button" class="nav-item" data-tab="vault">
+        <span class="material-symbols-outlined">photo_album</span>
+        <small>Vault</small>
+      </button>
+      <button type="button" class="nav-item active" data-tab="letter">
+        <span class="material-symbols-outlined">mail</span>
+        <small>Letter</small>
+      </button>
+    </nav>
+  </div>
 
   <script src="script.js"></script>
 </body>

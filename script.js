@@ -1,311 +1,209 @@
-const quizData = [
-  {
-    question: "What is our favorite song?",
-    options: ["Tum Hi Ho", "Raabta", "Darkhaast", "Perfect"],
-    correct: ["Darkhaast"],
-  },
-  {
-    question: "Favorite hangout place?",
-    options: ["Malviya Nagar", "Vaishali Nagar", "C-Scheme", "Raja Park"],
-    correct: ["Vaishali Nagar"],
-  },
-  {
-    question: "Favorite date till now?",
-    options: ["Our first movie", "Coffee shop meeting", "The next one", "Long drive"],
-    correct: ["The next one"],
-  },
-  {
-    question: "When does Kashish look extreme beautiful?",
-    options: [
-      "When she wakes up",
-      "In a traditional dress",
-      "Just now when she will see me.",
-      "When she is mad at me",
-    ],
-    correct: ["Just now when she will see me."],
-  },
-  {
-    question: "What is her fav. memory about us?",
-    options: [
-      "Khole ke Hanuman ji date",
-      "Harshwardhan bhai",
-      "12th Feb when I express my feelings to her",
-      "5 April",
-    ],
-    allCorrect: true,
-  },
-];
+(() => {
+  const ACCEPTED_PASSWORDS = new Set(["12022026"]);
 
-const photoAssets = [
-  { src: "images/1.jpeg", caption: "Memory 01" },
-  { src: "images/2.jpeg", caption: "Memory 02" },
-  { src: "images/3.jpeg", caption: "Memory 03" },
-  { src: "images/4.jpeg", caption: "Memory 04" },
-  { src: "images/5.jpeg", caption: "Memory 05" },
-];
+  const STORAGE_KEY = "kashish-unlocked";
 
-const countdownElements = {
-  days: document.getElementById("days"),
-  hours: document.getElementById("hours"),
-  minutes: document.getElementById("minutes"),
-  seconds: document.getElementById("seconds"),
-};
-
-const questionCount = document.getElementById("questionCount");
-const questionText = document.getElementById("questionText");
-const optionsContainer = document.getElementById("options");
-const feedback = document.getElementById("feedback");
-const polaroidTrack = document.getElementById("polaroidTrack");
-const finale = document.getElementById("finale");
-const slideshow = document.getElementById("slideshow");
-const confettiCanvas = document.getElementById("confettiCanvas");
-const confettiContext = confettiCanvas.getContext("2d");
-
-let currentQuestionIndex = 0;
-let isLocked = false;
-let unlockedPhotos = [];
-let confettiPieces = [];
-let confettiAnimationId;
-let slideIndex = 0;
-
-function pad(value) {
-  return String(value).padStart(2, "0");
-}
-
-function getNextBirthdayTarget() {
-  const now = new Date();
-  let target = new Date(now.getFullYear(), 7, 6, 0, 0, 0);
-
-  if (target <= now) {
-    target = new Date(now.getFullYear() + 1, 7, 6, 0, 0, 0);
-  }
-
-  return target;
-}
-
-function updateCountdown() {
-  const target = getNextBirthdayTarget();
-  const now = new Date();
-  const difference = Math.max(target - now, 0);
-  const totalSeconds = Math.floor(difference / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  countdownElements.days.textContent = pad(days);
-  countdownElements.hours.textContent = pad(hours);
-  countdownElements.minutes.textContent = pad(minutes);
-  countdownElements.seconds.textContent = pad(seconds);
-}
-
-function renderQuestion() {
-  const currentQuestion = quizData[currentQuestionIndex];
-  isLocked = false;
-
-  questionCount.textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
-  questionText.textContent = currentQuestion.question;
-  feedback.innerHTML = "";
-  optionsContainer.innerHTML = "";
-
-  currentQuestion.options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "option-button";
-    button.textContent = option;
-    button.style.animationDelay = `${index * 110}ms`;
-    button.addEventListener("click", () => handleAnswer(option, button));
-    optionsContainer.appendChild(button);
-  });
-}
-
-function handleAnswer(selectedOption, button) {
-  if (isLocked) {
-    return;
-  }
-
-  const currentQuestion = quizData[currentQuestionIndex];
-  const isCorrect =
-    currentQuestion.allCorrect || currentQuestion.correct.includes(selectedOption);
-
-  if (!isCorrect) {
-    showIncorrectFeedback(button);
-    return;
-  }
-
-  isLocked = true;
-  button.classList.add("correct");
-  feedback.innerHTML = `
-    <div class="feedback-card">
-      <strong>🐼🌻</strong>
-      <span>Correct! A new memory unlocked.</span>
-    </div>
-  `;
-
-  launchConfetti();
-  revealPhoto(currentQuestionIndex);
-
-  window.setTimeout(() => {
-    currentQuestionIndex += 1;
-
-    if (currentQuestionIndex >= quizData.length) {
-      showFinale();
-      return;
-    }
-
-    renderQuestion();
-  }, 1700);
-}
-
-function showIncorrectFeedback(button) {
-  button.classList.remove("wiggle");
-  void button.offsetWidth;
-  button.classList.add("wiggle");
-
-  feedback.innerHTML = `
-    <div class="feedback-card">
-      <strong>🐼💧</strong>
-      <span>now kashish has to give a kissiiiiiii</span>
-    </div>
-  `;
-
-  window.setTimeout(() => {
-    button.classList.remove("wiggle");
-  }, 560);
-}
-
-function revealPhoto(index) {
-  const photo = photoAssets[index % photoAssets.length];
-  unlockedPhotos.push(photo);
-
-  const figure = document.createElement("figure");
-  figure.className = "polaroid";
-  figure.style.setProperty("--tilt", `${index % 2 === 0 ? -3 : 3}deg`);
-
-  const image = document.createElement("img");
-  image.src = photo.src;
-  image.alt = `Romantic birthday memory ${index + 1} for Kashish`;
-  image.loading = "lazy";
-
-  const caption = document.createElement("figcaption");
-  caption.textContent = photo.caption;
-
-  figure.append(image, caption);
-  polaroidTrack.appendChild(figure);
-
-  requestAnimationFrame(() => {
-    figure.classList.add("show");
-  });
-}
-
-function resizeConfettiCanvas() {
-  const ratio = window.devicePixelRatio || 1;
-  confettiCanvas.width = window.innerWidth * ratio;
-  confettiCanvas.height = window.innerHeight * ratio;
-  confettiCanvas.style.width = `${window.innerWidth}px`;
-  confettiCanvas.style.height = `${window.innerHeight}px`;
-  confettiContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-}
-
-function createConfettiPiece() {
-  const colors = ["#f7c948", "#9fbc8f", "#fff1b8", "#f59e9e", "#ffffff"];
-
-  return {
-    x: Math.random() * window.innerWidth,
-    y: -20 - Math.random() * 80,
-    size: 7 + Math.random() * 9,
-    color: colors[Math.floor(Math.random() * colors.length)],
-    velocityX: -2 + Math.random() * 4,
-    velocityY: 3 + Math.random() * 4,
-    rotation: Math.random() * 360,
-    rotationSpeed: -8 + Math.random() * 16,
-    shape: Math.random() > 0.5 ? "circle" : "rect",
+  const tabTitles = {
+    letter: "Letter",
+    moments: "Moments",
+    reasons: "Reasons",
+    vault: "Vault",
   };
-}
 
-function launchConfetti() {
-  cancelAnimationFrame(confettiAnimationId);
-  confettiPieces = Array.from({ length: 150 }, createConfettiPiece);
-  animateConfetti();
+  const lockScreen = document.getElementById("lockScreen");
+  const lockForm = document.getElementById("lockForm");
+  const passwordInput = document.getElementById("passwordInput");
+  const lockHint = document.getElementById("lockHint");
+  const app = document.getElementById("app");
+  const brandTitle = document.getElementById("brandTitle");
+  const particleCanvas = document.getElementById("particleCanvas");
+  const toast = document.getElementById("toastPill");
+  const toastText = document.getElementById("toastText");
+  const waxSealBtn = document.getElementById("waxSealBtn");
+  const envelopeCover = document.getElementById("envelopeCover");
+  const letterContent = document.getElementById("letterContent");
+  const letterGreeting = document.getElementById("letterGreeting");
+  const letterBody = document.getElementById("letterBody");
+  const hugBtn = document.getElementById("sendHugBtn");
+  const kissBtn = document.getElementById("leaveKissBtn");
+  const navItems = document.querySelectorAll(".nav-item");
+  const panels = document.querySelectorAll(".tab-panel");
 
-  window.setTimeout(() => {
-    confettiPieces = [];
-  }, 1550);
-}
+  let toastTimer;
+  let letterLoaded = false;
 
-function animateConfetti() {
-  confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-  confettiPieces.forEach((piece) => {
-    piece.x += piece.velocityX;
-    piece.y += piece.velocityY;
-    piece.rotation += piece.rotationSpeed;
-
-    confettiContext.save();
-    confettiContext.translate(piece.x, piece.y);
-    confettiContext.rotate((piece.rotation * Math.PI) / 180);
-    confettiContext.fillStyle = piece.color;
-
-    if (piece.shape === "circle") {
-      confettiContext.beginPath();
-      confettiContext.arc(0, 0, piece.size / 2, 0, Math.PI * 2);
-      confettiContext.fill();
-    } else {
-      confettiContext.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * 0.7);
-    }
-
-    confettiContext.restore();
-  });
-
-  confettiPieces = confettiPieces.filter((piece) => piece.y < window.innerHeight + 30);
-
-  if (confettiPieces.length > 0) {
-    confettiAnimationId = requestAnimationFrame(animateConfetti);
-  } else {
-    confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  function escapeHtml(text) {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
-}
 
-function showFinale() {
-  document.getElementById("quizSection").style.display = "none";
-  finale.hidden = false;
-  finale.classList.add("is-visible");
-  buildSlideshow();
-  finale.scrollIntoView({ behavior: "smooth", block: "start" });
-  launchConfetti();
-}
-
-function buildSlideshow() {
-  slideshow.innerHTML = "";
-
-  unlockedPhotos.forEach((photo, index) => {
-    const slide = document.createElement("div");
-    slide.className = `slide${index === 0 ? " active" : ""}`;
-
-    const image = document.createElement("img");
-    image.src = photo.src;
-    image.alt = `Birthday slideshow memory ${index + 1} for Kashish`;
-
-    slide.appendChild(image);
-    slideshow.appendChild(slide);
-  });
-
-  window.setInterval(() => {
-    const slides = slideshow.querySelectorAll(".slide");
-
-    if (slides.length < 2) {
+  async function loadLetterFromFile() {
+    if (!letterGreeting || !letterBody || letterLoaded) {
       return;
     }
 
-    slides[slideIndex].classList.remove("active");
-    slideIndex = (slideIndex + 1) % slides.length;
-    slides[slideIndex].classList.add("active");
-  }, 2400);
-}
+    try {
+      const response = await fetch("letter.txt", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("Could not load letter.txt");
+      }
 
-resizeConfettiCanvas();
-updateCountdown();
-renderQuestion();
+      const raw = await response.text();
+      const lines = raw
+        .replace(/\r\n/g, "\n")
+        .trim()
+        .split("\n");
 
-window.addEventListener("resize", resizeConfettiCanvas);
-window.setInterval(updateCountdown, 1000);
+      const greeting = (lines[0] || "Hi kittu,").trim();
+      const rest = lines.slice(1).join("\n").trim();
+      const paragraphs = rest
+        .split(/\n\s*\n/)
+        .map((part) => part.replace(/\n+/g, " ").trim())
+        .filter(Boolean);
+
+      letterGreeting.textContent = greeting;
+      letterBody.innerHTML = paragraphs
+        .map((paragraph, index) => {
+          const className = index === 0 ? ' class="dropcap"' : "";
+          return `<p${className}>${escapeHtml(paragraph)}</p>`;
+        })
+        .join("");
+
+      letterLoaded = true;
+    } catch (error) {
+      letterGreeting.textContent = "Hi kittu,";
+      letterBody.innerHTML =
+        "<p>Could not load the letter right now. Please try again.</p>";
+      console.error(error);
+    }
+  }
+
+  function normalizePassword(value) {
+    return value.trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function unlockApp() {
+    lockScreen.hidden = true;
+    app.hidden = false;
+    sessionStorage.setItem(STORAGE_KEY, "1");
+  }
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2400);
+  }
+
+  function spawnParticles(symbol, count = 14) {
+    for (let i = 0; i < count; i += 1) {
+      const particle = document.createElement("div");
+      particle.textContent = symbol;
+      particle.style.position = "absolute";
+      particle.style.left = `${7 + Math.random() * 86}%`;
+      particle.style.bottom = "18%";
+      particle.style.fontSize = `${14 + Math.random() * 18}px`;
+      particle.style.opacity = "1";
+      particle.style.transition = `all ${1.5 + Math.random()}s cubic-bezier(0.25, 1, 0.5, 1)`;
+      particle.style.transform = `translateY(0) scale(0.6) rotate(${Math.random() * 60 - 30}deg)`;
+      particleCanvas.appendChild(particle);
+
+      requestAnimationFrame(() => {
+        const driftX = (Math.random() - 0.5) * 140;
+        const driftY = -(window.innerHeight * 0.6 + Math.random() * 120);
+        particle.style.transform = `translate(${driftX}px, ${driftY}px) scale(${1.1 + Math.random() * 0.4}) rotate(${Math.random() * 90 - 45}deg)`;
+        particle.style.opacity = "0";
+      });
+
+      setTimeout(() => {
+        particle.remove();
+      }, 2800);
+    }
+  }
+
+  function switchTab(tabName) {
+    navItems.forEach((item) => {
+      item.classList.toggle("active", item.dataset.tab === tabName);
+    });
+
+    panels.forEach((panel) => {
+      const isActive = panel.dataset.panel === tabName;
+      panel.hidden = !isActive;
+      panel.classList.toggle("active", isActive);
+    });
+
+    brandTitle.textContent = tabTitles[tabName] || "Letter";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      switchTab(item.dataset.tab);
+    });
+  });
+
+  if (lockForm) {
+    lockForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const entered = normalizePassword(passwordInput.value);
+
+      if (ACCEPTED_PASSWORDS.has(entered)) {
+        unlockApp();
+        showToast("Welcome in, Kashish 💛");
+        return;
+      }
+
+      lockHint.hidden = false;
+      lockHint.textContent = "Hint: the day it all started";
+      passwordInput.value = "";
+      passwordInput.focus();
+      passwordInput.classList.add("shake");
+      setTimeout(() => passwordInput.classList.remove("shake"), 450);
+    });
+  }
+
+  if (waxSealBtn) {
+    waxSealBtn.addEventListener("click", async () => {
+      await loadLetterFromFile();
+      spawnParticles("✨", 12);
+      spawnParticles("❤️", 16);
+      envelopeCover.classList.add("fade-out");
+
+      setTimeout(() => {
+        envelopeCover.classList.add("hidden");
+        letterContent.classList.remove("hidden");
+        letterContent.classList.add("show");
+        showToast("The letter is open! Made with all my love.");
+      }, 380);
+    });
+  }
+
+  if (hugBtn) {
+    hugBtn.addEventListener("click", () => {
+      spawnParticles("🫂", 10);
+      spawnParticles("💖", 14);
+      showToast("A warm tight hug is wrapped around you right now! 💕");
+    });
+  }
+
+  if (kissBtn) {
+    kissBtn.addEventListener("click", () => {
+      spawnParticles("💋", 12);
+      spawnParticles("🌸", 10);
+      showToast("A sweet tender kiss planted softly on your cheek! 😚");
+    });
+  }
+
+  if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+    unlockApp();
+  }
+
+  switchTab("letter");
+  loadLetterFromFile();
+})();
+
